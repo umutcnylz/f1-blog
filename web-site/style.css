@@ -1,0 +1,278 @@
+/* ===== GENEL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background-color: #121212;
+    color: #fff;
+    line-height: 1.5;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #1c1c1c;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: red;
+}
+
+.navbar nav a {
+    margin-left: 20px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+    color: red;
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 90vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.hero-text {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    z-index: 1;
+    max-width: 90%;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: red;
+}
+
+.hero-text p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.hero-text .btn {
+    background-color: red;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.hero-text .btn:hover {
+    background-color: #ff4c4c;
+}
+
+/* ===== ROW / SLIDER ===== */
+.row-section, .slider-section {
+    margin: 30px 0;
+}
+
+.row-section h2, .slider-section h2 {
+    margin-left: 20px;
+    margin-bottom: 15px;
+    color: red;
+    font-size: 1.8rem;
+}
+
+.row, .slider {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding: 0 20px;
+    scroll-behavior: smooth;
+}
+
+.row::-webkit-scrollbar, .slider::-webkit-scrollbar {
+    display: none;
+}
+
+.card, .slide {
+    min-width: 180px;
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.card img, .slide img {
+    border-radius: 10px;
+    display: block;
+}
+
+.card p, .slide p {
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    color: #fff;
+}
+
+.card:hover, .slide:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255,0,0,0.5);
+}
+
+/* Slider caption */
+.slide p {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    padding: 20px 0;
+    background: #1c1c1c;
+    text-align: center;
+    color: #fff;
+}
+
+footer .social-icons a {
+    margin: 0 10px;
+    color: #fff;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+footer .social-icons a:hover {
+    color: red;
+}
+
+/* ===== DARK THEME ===== */
+body.dark-theme {
+    background-color: #0f0f0f;
+    color: #ccc;
+}
+
+body.dark-theme .navbar {
+    background-color: #111;
+}
+
+body.dark-theme .card, 
+body.dark-theme .slide {
+    background-color: #1a1a1a;
+}
+
+body.dark-theme .hero-text h1,
+body.dark-theme .row-section h2,
+body.dark-theme .slider-section h2 {
+    color: red;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 1200px) {
+    .hero-text h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-text p {
+        font-size: 1.4rem;
+    }
+
+    .card, .slide {
+        min-width: 160px;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .hero-text h1 {
+        font-size: 2.4rem;
+    }
+
+    .hero-text p {
+        font-size: 1.2rem;
+    }
+
+    .card, .slide {
+        min-width: 140px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .hero-text p {
+        font-size: 1rem;
+    }
+
+    .hero-text .btn {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 1.6rem;
+    }
+
+    .hero-text p {
+        font-size: 0.9rem;
+    }
+
+    .hero-text .btn {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+
+    .row, .slider {
+        padding: 0 10px;
+    }
+
+    .card, .slide {
+        min-width: 120px;
+    }
+}
